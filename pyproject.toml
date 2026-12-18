@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    # Internal scikit-fuzzy 0.5.0 call on NumPy >= 2.5; harmless upstream warning.
+    "ignore:Passing more than 2 positional arguments to np.maximum and np.minimum is deprecated:DeprecationWarning:skfuzzy.control.controlsystem",
+]

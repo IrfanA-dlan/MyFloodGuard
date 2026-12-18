@@ -1,0 +1,6 @@
+# Core runtime dependencies (tested on Python 3.13, Windows):
+# numpy 2.5.5, scikit-fuzzy 0.5.0, scipy 1.18.1, networkx 3.7
+numpy>=2.0,<3
+scikit-fuzzy>=0.5,<0.6
+scipy>=1.14,<2
+networkx>=3.0,<4
