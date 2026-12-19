@@ -7,10 +7,10 @@ This project is a fuzzy-logic advisory tool for urban flash-flood risk in
 Malaysia. It takes three rainfall and water-level readings and returns a risk
 score from 0 to 100, a risk level, and a short recommended action.
 
-**Current status:** The fuzzy-logic core is built and self-verified. The full
-application is **not complete yet** — the team still needs to collect the real
-data, run historical checks, create plots, build a demonstration interface,
-and finish the report and video.
+**Current status:** The fuzzy-logic core is built and self-verified. A web
+demonstration interface (Nuxt 4 frontend + FastAPI backend — see `WEB_APP.md`)
+is now in place. The team still needs to collect the real data, run historical
+checks, create report plots, and finish the report and video.
 
 ---
 
@@ -129,6 +129,9 @@ Calibrated scenario results:
 | `progress.md` | Checklist showing what is done and what remains |
 | `requirements.txt` | Packages needed to run the core |
 | `requirements-dev.txt` | Runtime packages plus `pytest` for running tests |
+| `backend/` | FastAPI service wrapping the core (evaluation, FIS data, backtest endpoints) and its own tests; see `backend/README.md` |
+| `frontend/` | Nuxt 4 web interface (Advisor, FIS explorer, historical check); see `frontend/README.md` |
+| `WEB_APP.md` | How to run, test and extend the web application; API list and historical data contract |
 | `pyproject.toml` | Test configuration |
 | `.gitignore` | Keeps the virtual environment and temporary Python files out of version control |
 
@@ -342,6 +345,13 @@ Build a small Streamlit app or interactive script where a user can:
 
 The interface must call `FloodRiskAdvisor` and must not copy the fuzzy rules
 into the interface code.
+
+**Status:** implemented as a Nuxt 4 frontend + FastAPI backend (`frontend/` +
+`backend/`) instead of Streamlit. Run the two servers separately: FastAPI on
+`http://localhost:8020` and the Nuxt UI on `http://localhost:3000` (exact
+commands are in `backend/README.md` and `frontend/README.md`). The API
+reference and historical data contract are in `WEB_APP.md`. The interface
+calls `FloodRiskAdvisor` only through the API and copies no fuzzy rules.
 
 ### 5.5 Complete the team pilot and sign-off
 

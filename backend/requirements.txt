@@ -1,0 +1,5 @@
+# FastAPI wrapper around the fuzzy core (run from the project root):
+#   pip install -r backend/requirements.txt
+-r ../requirements.txt
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
