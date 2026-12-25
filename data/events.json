@@ -1,0 +1,15 @@
+[
+  {
+    "id": "jalan-ang-seng-2026-12-25",
+    "title": "Sg. Klang di Jalan Ang Seng · 25 December 2026",
+    "location": "Bukit Bintang, Kuala Lumpur",
+    "period_start": "2026-12-25T00:00:00+08:00",
+    "period_end": "2026-12-25T22:00:00+08:00",
+    "source": "JPS Kuala Lumpur hourly gauge observations + Open-Meteo Forecast API model rainfall",
+    "notes": "JPS station 0232131WL. Open-Meteo was queried at the project's Kuala Lumpur reference coordinates (3.1412, 101.6865). All JPS readings were below the station's 21.00 m normal threshold, so normalized levels are 0%. The JPS 23:00 cell is blank and was excluded. Hours are Malaysia time (UTC+08:00).",
+    "source_urls": {
+      "jps": "https://infobanjirjpskl.water.gov.my/WaterLevel/District/7",
+      "open_meteo": "https://api.open-meteo.com/v1/forecast?latitude=3.1412&longitude=101.6865&hourly=rain&timezone=Asia%2FKuala_Lumpur&start_date=2026-12-24&end_date=2026-12-25"
+    }
+  }
+]
