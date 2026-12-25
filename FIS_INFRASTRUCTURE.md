@@ -59,7 +59,7 @@ the FIS implementation.
 | Aspect | Status |
 |---|---|
 | Core implementation | Complete |
-| Automated tests | 86 passed |
+| Automated tests | 87 passed |
 | Scenario calibration | Complete for 8 representative scenarios |
 | Self-verification script | Complete and passing |
 | Peer usability pilot | Pending |
@@ -144,7 +144,7 @@ risk-advisor outputs, not guaranteed flood predictions.
 | `src/fuzzy_advisor.py` | Full core implementation: constants, MF specs, rule table, tier definitions, validation helpers, inference class |
 | `src/__init__.py` | Re-exports the main public core objects |
 | `tests/test_fuzzy_advisor.py` | Automated tests for structure, MFs, validation, tiers, scenarios, grids, resolution |
-| `examples/core_usage.py` | Executable smoke check for eight scenarios and a 1,000-row batch |
+| `examples/core_usage.py` | Executable smoke check for nine scenarios and a 1,000-row batch |
 | `pyproject.toml` | Pytest path, test directory, and warning filter configuration |
 | `requirements.txt` | Runtime dependency ranges |
 | `requirements-dev.txt` | Runtime dependencies plus `pytest` |
@@ -322,7 +322,7 @@ trapmf(x; a, b, c, d) =
 | Term | Kind | Breakpoints |
 |---|---|---|
 | `Normal` | `trapmf` | `[0, 0, 45, 65]` |
-| `Elevated` | `trapmf` | `[25, 45, 90, 105]` |
+| `Elevated` | `trapmf` | `[25, 45, 90, 100]` |
 | `Critical` | `trapmf` | `[75, 90, 120, 120]` |
 
 #### Flood-risk output — `[0, 100]`
@@ -453,7 +453,7 @@ Legend: **VL** = `Very_Low`, **L** = `Low`, **M** = `Moderate`,
 
 | Rainfall | 3-hour cumulative | Normal water | Elevated water | Critical water |
 |---|---|---:|---:|---:|
-| Light | Low | VL | L | M |
+| Light | Low | VL | L | H |
 | Light | Medium | L | M | H |
 | Light | High | M | H | H |
 | Moderate | Low | L | M | H |
@@ -804,7 +804,7 @@ module import, so importing the module has no side effects beyond definitions.
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Current result: **86 passed in about 15 seconds**.
+Current result: **87 passed**.
 
 Test configuration in `pyproject.toml` adds project root to `python.path`,
 sets `testpaths = ["tests"]`, enables a short summary, and filters only the
@@ -826,7 +826,7 @@ specific upstream `scikit-fuzzy` NumPy deprecation warning.
 | NumPy scalar acceptance | `np.float32`, `np.int64`, `np.float64` accepted and equal to Python-float baseline |
 | Invalid inputs | 22 cases across all three fields: out of range, `nan`, `inf`, booleans, strings, `None`, complex |
 | Error safety | Invalid call does not corrupt a later valid call's result |
-| Calibrated scenarios | Eight scenarios, all five tiers represented, expected tier and score within `0.05` |
+| Calibrated scenarios | Nine scenarios, all five tiers represented, expected tier and score within `0.05` |
 | Batch API | Generator input works, results equal individual calls in order, empty batch returns `[]`, bad row index reported |
 | State isolation | Repeated calls and out-of-order calls match a fresh advisor |
 | Grid coverage/monotonicity | 13 × 10 × 9 = 1,170-point grid; all scores finite in `[0,100]`; tiers non-decreasing; no score drop beyond `-0.2` along any axis |
@@ -855,7 +855,7 @@ mistake a regression for harmless noise.
 The script:
 
 1. Instantiates `FloodRiskAdvisor()`.
-2. Runs eight named scenarios and compares each tier to a hard-coded expected
+2. Runs nine named scenarios and compares each tier to a hard-coded expected
    tier.
 3. Prints a table of rain, cumulative rain, water, score, tier, evaluation
    time, and `OK`/`UNEXPECTED`.
@@ -873,7 +873,8 @@ The script:
 | Dry day, normal drains | 0 | 0 | 10 | 10.8333 | SAFE |
 | Light rain, normal drains | 5 | 15 | 25 | 23.8782 | SAFE |
 | Watch boundary | 10 | 30 | 45 | 40.2564 | WATCH |
-| Light rain, critical drains | 5 | 15 | 100 | 50.5589 | ALERT |
+| Light rain, high water below danger | 5 | 15 | 90 | 50.0000 | ALERT |
+| Light rain, critical drains | 5 | 15 | 100 | 70.0000 | WARNING |
 | Moderate rain, critical drains | 20 | 60 | 95 | 68.1197 | WARNING |
 | Prolonged moderate, elevated | 25 | 90 | 70 | 76.8483 | WARNING |
 | Cloudburst, normal drains | 85 | 60 | 20 | 89.1667 | SEVERE |

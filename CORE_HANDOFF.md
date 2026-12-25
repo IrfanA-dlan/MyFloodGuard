@@ -161,7 +161,7 @@ see Section 6 for why.
 |  | `Medium` | `trapmf [10, 30, 80, 100]` |
 |  | `High` | `trapmf [60, 80, 150, 150]` |
 | Water level `[0,120]` | `Normal` | `trapmf [0, 0, 45, 65]` |
-|  | `Elevated` | `trapmf [25, 45, 90, 105]` |
+|  | `Elevated` | `trapmf [25, 45, 90, 100]` |
 |  | `Critical` | `trapmf [75, 90, 120, 120]` |
 | Risk `[0,100]` | `Very_Low` | `trapmf [0, 0, 10, 30]` |
 |  | `Low` | `trimf [10, 30, 50]` |
@@ -186,7 +186,7 @@ Legend: **VL** = Very_Low, **L** = Low, **M** = Moderate, **H** = High,
 
 | Rainfall | 3-hour cumulative | Normal water | Elevated water | Critical water |
 |---|---|---:|---:|---:|
-| Light | Low | VL | L | M |
+| Light | Low | VL | L | H |
 | Light | Medium | L | M | H |
 | Light | High | M | H | H |
 | Moderate | Low | L | M | H |
@@ -208,7 +208,7 @@ should use this same table.
 
 ### Automated tests
 
-`pytest -q`: **86 passed** in approximately 15 seconds.
+`pytest -q`: **87 passed**.
 
 Coverage includes:
 
@@ -219,7 +219,7 @@ Coverage includes:
 - Mamdani/centroid configuration;
 - tier boundaries at 0, 25, 45, 65, 85, and 100;
 - 22+ invalid-input cases across all three fields;
-- 8 calibrated scenarios covering all five tiers;
+- 9 calibrated scenarios covering all five tiers;
 - batch equivalence, row error reporting, empty batch, repeated calls, and
   out-of-order state isolation;
 - coarse 3D grid coverage (1,170 points), dense axis slices, and transition
@@ -234,7 +234,8 @@ Coverage includes:
 | Dry day, normal drains | 0 | 0 | 10 | 10.83 | SAFE |
 | Light rain, normal drains | 5 | 15 | 25 | 23.88 | SAFE |
 | Watch boundary | 10 | 30 | 45 | 40.26 | WATCH |
-| Light rain, critical drains | 5 | 15 | 100 | 50.56 | ALERT |
+| Light rain, high water below danger | 5 | 15 | 90 | 50.00 | ALERT |
+| Light rain, critical drains | 5 | 15 | 100 | 70.00 | WARNING |
 | Moderate rain, critical drains | 20 | 60 | 95 | 68.12 | WARNING |
 | Prolonged moderate, elevated | 25 | 90 | 70 | 76.85 | WARNING |
 | Cloudburst, normal drains | 85 | 60 | 20 | 89.17 | SEVERE |
@@ -270,9 +271,16 @@ everywhere and ties the cores directly to the established intervals:
 - cumulative rain at 0–30, 30–80, 80–150 mm;
 - water level at 0–45, 45–90, 90–120%.
 
-The output membership functions and the 36-rule consequences were not changed.
+### 6.2 JPS water-level calibration
 
-### 6.2 Monotonicity is exact for tiers and approximate for raw scores
+The Light hourly rain, Low three-hour rain, and Critical water rule now returns
+High fuzzy risk. The Elevated water membership falls to zero at 100% of the
+station's Normal-to-Danger range. With these settings, the model rated all 49
+JPS Danger readings in the calibration run and all eight in the 30-row holdout
+as WARNING or higher. All 16 held-out below-Alert readings stayed below
+WARNING. These checks measure agreement with JPS gauge status.
+
+### 6.3 Monotonicity is exact for tiers and approximate for raw scores
 
 With the calibrated MFs, **risk tiers never decrease** when any input increases
 in the tested grids and slices. Raw centroid scores can still show tiny local
@@ -327,7 +335,7 @@ should complete this short pilot using only this document.
 
 ### Pilot sign-off
 - [ ] No core edits were needed to call the API
-- [ ] All eight scenario tiers match the agreed expectations
+- [ ] All nine scenario tiers match the agreed expectations
 - [ ] Invalid inputs produce clear field-specific errors
 - [ ] Required plotting data is accessible
 - [ ] Performance is acceptable for the planned backtest and surface work

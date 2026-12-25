@@ -35,7 +35,7 @@ SCENARIOS: tuple[dict[str, Any], ...] = (
         "rainfall_intensity": 5.0,
         "cumulative_rain": 15.0,
         "water_level": 100.0,
-        "expected_tier": "ALERT",
+        "expected_tier": "WARNING",
     },
     {
         "id": "moderate-rain-critical",
@@ -68,5 +68,13 @@ SCENARIOS: tuple[dict[str, Any], ...] = (
         "cumulative_rain": 150.0,
         "water_level": 120.0,
         "expected_tier": "SEVERE",
+    },
+    {
+        "id": "light-rain-below-danger",
+        "name": "Light rain, high water below danger",
+        "rainfall_intensity": 5.0,
+        "cumulative_rain": 15.0,
+        "water_level": 90.0,
+        "expected_tier": "ALERT",
     },
 )

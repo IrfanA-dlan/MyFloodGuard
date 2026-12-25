@@ -108,7 +108,8 @@ MEMBERSHIP_FUNCTIONS: dict[str, dict[str, MFSpec]] = {
     },
     "water_level": {
         "Normal": ("trapmf", (0.0, 0.0, 45.0, 65.0)),
-        "Elevated": ("trapmf", (25.0, 45.0, 90.0, 105.0)),
+        # A normalized level of 100% is the station's JPS Danger threshold.
+        "Elevated": ("trapmf", (25.0, 45.0, 90.0, 100.0)),
         "Critical": ("trapmf", (75.0, 90.0, 120.0, 120.0)),
     },
     "flood_risk": {
@@ -123,7 +124,7 @@ MEMBERSHIP_FUNCTIONS: dict[str, dict[str, MFSpec]] = {
 # Approved starting knowledge base. Each row lists the risk consequences for
 # Normal, Elevated, and Critical water level, in that order.
 _RULE_CONCLUSIONS: dict[tuple[str, str], tuple[str, str, str]] = {
-    ("Light", "Low"): ("Very_Low", "Low", "Moderate"),
+    ("Light", "Low"): ("Very_Low", "Low", "High"),
     ("Light", "Medium"): ("Low", "Moderate", "High"),
     ("Light", "High"): ("Moderate", "High", "High"),
     ("Moderate", "Low"): ("Low", "Moderate", "High"),

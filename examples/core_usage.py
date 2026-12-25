@@ -4,7 +4,7 @@ Run from the project root:
 
     python examples/core_usage.py
 
-This is a developer smoke check, not a frontend. It evaluates eight
+This developer smoke check evaluates nine
 representative scenarios, compares their tiers to the calibrated expectations,
 and measures a 1,000-row batch.
 """
@@ -26,7 +26,8 @@ SCENARIOS = (
     ("Dry day, normal drains", 0.0, 0.0, 10.0, "SAFE"),
     ("Light rain, normal drains", 5.0, 15.0, 25.0, "SAFE"),
     ("Watch boundary", 10.0, 30.0, 45.0, "WATCH"),
-    ("Light rain, critical drains", 5.0, 15.0, 100.0, "ALERT"),
+    ("Light rain, high water below danger", 5.0, 15.0, 90.0, "ALERT"),
+    ("Light rain, critical drains", 5.0, 15.0, 100.0, "WARNING"),
     ("Moderate rain, critical drains", 20.0, 60.0, 95.0, "WARNING"),
     ("Prolonged moderate, elevated", 25.0, 90.0, 70.0, "WARNING"),
     ("Cloudburst, normal drains", 85.0, 60.0, 20.0, "SEVERE"),

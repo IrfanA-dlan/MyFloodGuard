@@ -22,7 +22,7 @@
 | 36-rule knowledge base | Implemented as approved |
 | Inference and defuzzification | Implemented |
 | Public core API | Implemented |
-| Automated tests | 86 passed |
+| Automated tests | 87 passed |
 | Scenario calibration | Done |
 | Example usage / self-verification | Done |
 | Handoff guide | Drafted; pilot record pending |
@@ -31,7 +31,7 @@
 
 ### Self-verification snapshot
 
-- `pytest -q`: **86 passed** in about 15 seconds.
+- `pytest -q`: **87 passed**.
 - `python examples/core_usage.py`: all **8 scenario tiers OK**, no exceptions.
 - 1,000-row batch: about **9.24 s** (roughly 9.2 ms/row) on this machine.
 - Effective centroid score range: about **10.83–89.17**; all five tiers reachable.
@@ -44,7 +44,7 @@
 
 - [x] `src/fuzzy_advisor.py` — FIS, membership functions, 36 rules, API, validation, tiering
 - [x] `src/__init__.py` — convenience exports
-- [x] `tests/test_fuzzy_advisor.py` — 86 automated tests
+- [x] `tests/test_fuzzy_advisor.py` — 87 automated tests
 - [x] `examples/core_usage.py` — scenario and batch smoke check
 - [x] `requirements.txt`, `requirements-dev.txt` — dependency definitions
 - [x] `pyproject.toml` — pytest configuration
@@ -98,7 +98,7 @@ Calibration changed input terms from mixed triangles/trapezoids to overlapping-c
 |  | Medium | `trapmf [10, 30, 80, 100]` |
 |  | High | `trapmf [60, 80, 150, 150]` |
 | Water level `[0,120]` | Normal | `trapmf [0, 0, 45, 65]` |
-|  | Elevated | `trapmf [25, 45, 90, 105]` |
+|  | Elevated | `trapmf [25, 45, 90, 100]` |
 |  | Critical | `trapmf [75, 90, 120, 120]` |
 | Risk `[0,100]` | Very_Low | `trapmf [0, 0, 10, 30]` |
 |  | Low | `trimf [10, 30, 50]` |
@@ -175,7 +175,7 @@ Calibration changed input terms from mixed triangles/trapezoids to overlapping-c
 - [x] Add `examples/core_usage.py`
 
 ### Phase 4 — Calibration and automated verification
-- [x] Run the eight representative scenarios
+- [x] Run the nine representative scenarios
 - [x] Review scores and tiers for domain plausibility
 - [x] Calibrate MFs with documented justification (overlapping-core trapezoids)
 - [x] Check monotonic tiers and score reversals on a coarse grid and dense slices
@@ -207,9 +207,9 @@ Calibration changed input terms from mixed triangles/trapezoids to overlapping-c
 
 ## 6. End-of-Part Usability Gate
 
-- [x] `pytest` passes from this environment (86 tests)
+- [x] `pytest` passes from this environment (87 tests)
 - [x] `python examples/core_usage.py` produces scenario scores, tiers, advisories, and timing
-- [x] Eight scenarios cover all five tiers and return calibrated results
+- [x] Nine scenarios cover all five tiers and return calibrated results
 - [x] Risk tiers do not decrease with any input; raw score reversals stay within 0.2 tolerance
 - [x] No valid input in tested grids causes an unfired-system error
 - [x] Invalid input errors are clear and identify the offending field

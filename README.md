@@ -47,8 +47,8 @@ The following parts are implemented in `MyFloodGuard/`:
   error messages.
 - **Reusable interface:** single evaluations and batch evaluations are
   available.
-- **Tests:** 86 automated checks pass.
-- **Example script:** eight test scenarios run successfully and cover all five
+- **Tests:** 87 automated checks pass.
+- **Example script:** nine test scenarios run successfully and cover all five
   risk levels.
 - **Documentation:** `CORE_HANDOFF.md` explains how the core works and how to
   use it; `progress.md` tracks remaining tasks.
@@ -97,8 +97,8 @@ They are also stored in one place in `src/fuzzy_advisor.py`.
 
 | Check | Result |
 |---|---|
-| Automated test suite | **86 passed** in about 15 seconds |
-| Eight representative scenarios | **8 of 8** produced the expected risk level |
+| Automated test suite | **87 passed** in about 15 seconds |
+| Nine representative scenarios | **9 of 9** produced the expected risk level |
 | Coarse 3D grid check | 1,170 valid input combinations; no failed evaluations |
 | Resolution stability check | Changing the calculation step from `0.1` to `0.05` changed scenario scores by less than `0.001` |
 | 1,000-row batch | Complete in about **9.24 seconds** (roughly 9.2 ms per row) |
@@ -111,7 +111,8 @@ Calibrated scenario results:
 | Dry day, normal drains | 0 | 0 | 10 | 10.83 | SAFE |
 | Light rain, normal drains | 5 | 15 | 25 | 23.88 | SAFE |
 | Watch boundary | 10 | 30 | 45 | 40.26 | WATCH |
-| Light rain, critical drains | 5 | 15 | 100 | 50.56 | ALERT |
+| Light rain, high water below danger | 5 | 15 | 90 | 50.00 | ALERT |
+| Light rain, critical drains | 5 | 15 | 100 | 70.00 | WARNING |
 | Moderate rain, critical drains | 20 | 60 | 95 | 68.12 | WARNING |
 | Prolonged moderate rain, elevated | 25 | 90 | 70 | 76.85 | WARNING |
 | Cloudburst, normal drains | 85 | 60 | 20 | 89.17 | SEVERE |
@@ -124,7 +125,7 @@ Calibrated scenario results:
 | `src/fuzzy_advisor.py` | The complete fuzzy core: rules, membership functions, inference, validation, and risk levels |
 | `src/__init__.py` | Makes the main core classes easy to import |
 | `tests/test_fuzzy_advisor.py` | Automated tests for the core |
-| `examples/core_usage.py` | Small runnable example that checks the eight scenarios and a batch of 1,000 rows |
+| `examples/core_usage.py` | Small runnable example that checks the nine scenarios and a batch of 1,000 rows |
 | `CORE_HANDOFF.md` | Detailed technical handoff guide and usability-pilot checklist |
 | `progress.md` | Checklist showing what is done and what remains |
 | `requirements.txt` | Packages needed to run the core |
@@ -153,8 +154,8 @@ python -m venv .venv
 
 Expected result:
 
-- `pytest` reports **86 passed**.
-- `examples/core_usage.py` shows **8 scenarios**, all `OK`, and
+- `pytest` reports **87 passed**.
+- `examples/core_usage.py` shows **9 scenarios**, all `OK`, and
   `Scenario tier failures: 0`.
 - The 1,000-row batch completes without errors.
 
@@ -208,13 +209,10 @@ More API details and the plotting variables available to teammates are in
 4. **The core rejects out-of-range values.** It does not silently clip them;
    the data layer must decide and document how values outside the ranges are
    handled.
-5. **The membership functions were adjusted once during calibration.**
-   Triangular input sets caused local score drops of up to about 2.4 points as
-   rainfall increased under wet conditions. Input terms were changed to
-   trapezoids with overlapping fully-true regions. The 36 rule conclusions and
-   the five output membership functions were not changed. After calibration,
-   risk levels never decreased in tests; tiny raw-score reversals were below
-   0.15 points. The full explanation is in `CORE_HANDOFF.md`, Section 6.
+5. **The fuzzy system has two calibration passes.** The first uses overlapping
+   trapezoids to reduce score reversals. The JPS pass raises risk for light rain
+   with critical water and ends the Elevated membership at the Danger threshold.
+   See [the calibration notes](CORE_HANDOFF.md#6-calibration-note-and-known-behaviours).
 6. **Scores normally fall between about 10.83 and 89.17**, not 0 and 100.
    This is because the lowest and highest risk labels use flat-topped
    membership shapes. All five risk levels are still reachable.
