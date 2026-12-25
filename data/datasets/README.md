@@ -4,10 +4,12 @@ The two CSVs pair observed JPS gauge levels with hourly Open-Meteo model precipi
 
 | Dataset | Dates in 2026 | Jalan Ang Seng | USJ 1 | Total station-hours | At or above JPS Danger |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [Calibration](calibration.csv) | 26 June to 31 October | 3,070 | 156 | 3,226 | 5 |
-| [Held-out testing](testing.csv) | 1 November to 25 December | 1,317 | 1,317 | 2,634 | 52 |
+| [Calibration](calibration.csv) | 26 June to 25 December | 4,372 | 1,458 | 5,830 | 49 |
+| [Held-out testing](testing.csv) | 17 November and 23 December | 15 | 15 | 30 | 8 |
 
-The calibration file ends on 31 October at 23:00. The testing file starts on 1 November at 02:00 and ends on 25 December at 22:00. The two excluded hours at the boundary prevent the splits from sharing any hourly rainfall in their three-hour windows. Keep the testing file held out while adjusting membership functions or rules.
+The testing file reserves two high-water windows at both gauges, 17 November 16:00–23:00 and 23 December 08:00–14:00. It contains 16 below-Alert, four Alert, two Warning, and eight Danger readings. This gives a 30-row check of rising and falling water at USJ 1 alongside readings from Jalan Ang Seng. The windows were chosen using gauge readings, so the sample overrepresents elevated water. Use the results as a targeted check of these two windows.
+
+Calibration contains every other row from the previous split, including hours adjacent to the two testing windows. When tuning rules, skip calibration rows within 12 hours before and after either window. This keeps the rolling rainfall inputs from overlapping the testing windows and reduces the influence of nearby readings from the same event.
 
 Both JPS source tables cover 26 June through 25 December. Jalan Ang Seng had two blank readings. The USJ 1 source had 2,916 blank hours, with the first available reading at 15:00 on 14 October. The raw files retain blank gauge values. The matched CSVs omit these hours. This leaves less USJ 1 coverage in the calibration period.
 
@@ -32,7 +34,7 @@ The selected Open-Meteo grids had zero model snowfall over the collection. Total
 | Sg. Klang di Jalan Ang Seng (F2) | 26350 | 21.00 | 23.50 | 24.50 | 25.60 | 3.1282952, 101.68548 |
 | Sg. Klang di USJ 1 (F2) | 27877 | 7.02 | 12.00 | 13.00 | 13.50 | 3.0579963, 101.60354 |
 
-Jalan Ang Seng peaked at 23.14 m and stayed below Alert. USJ 1 peaked at 14.95 m in calibration and 16.22 m in testing. The Danger counts describe gauge threshold crossings. Independent records of when and where flooding occurred would be needed to measure flood-detection accuracy.
+Jalan Ang Seng peaked at 23.14 m and stayed below Alert. USJ 1 peaked at 15.89 m in calibration and 16.22 m in testing. The Danger counts describe gauge threshold crossings. Independent records of when and where flooding occurred would be needed to measure flood-detection accuracy.
 
 ## Sources and extracts
 
